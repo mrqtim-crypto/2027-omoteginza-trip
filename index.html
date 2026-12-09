@@ -129,52 +129,65 @@
 
     .hero-budget {
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(253, 230, 138, 0.45);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(253, 230, 138, 0.42);
       border-radius: 12px;
       padding: 10px 12px;
+    }
+
+    .hb-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
+      align-items: baseline;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .hero-budget .hb-left .hb-label {
-      font-size: 11px;
-      color: #FDE68A;
+    .hb-title {
+      font-size: 12px;
       font-weight: 700;
+      color: #FDE68A;
     }
 
-    .hero-budget .hb-left .hb-val {
+    .hb-total {
       font-size: 16px;
       font-weight: 900;
       color: #fff;
-      line-height: 1.25;
-      margin-top: 2px;
     }
 
-    .hero-budget .hb-left .hb-sub {
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.8);
-      margin-top: 2px;
+    .hb-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
 
-    .hero-budget .hb-right {
-      text-align: right;
-      flex-shrink: 0;
+    .hb-cat {
       background: rgba(0, 0, 0, 0.22);
-      padding: 6px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
-      font-size: 10.5px;
-      color: #D8F3DC;
-      line-height: 1.35;
+      padding: 6px 3px;
+      text-align: center;
+      cursor: pointer;
     }
 
-    .hero-budget .hb-right strong {
+    .hb-cat .cat-name {
       display: block;
-      font-size: 12.5px;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+    }
+
+    .hb-cat .cat-val {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
       color: #fff;
+    }
+
+    .hb-cat .cat-val.empty {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 500;
     }
 
     /* Alert Banner */
@@ -717,16 +730,17 @@
         </div>
       </div>
 
-      <div class="hero-budget" id="heroBudgetBtn" title="點此查看完整預算明細">
-        <div class="hb-left">
-          <div class="hb-label">💰 12 天單人預估總金額（不含購物）</div>
-          <div class="hb-val">TWD 50,400 ～ 61,600</div>
-          <div class="hb-sub">含機票、山屋3晚、平地8晚、交通餐飲與保險</div>
+      <div class="hero-budget" id="heroBudgetBox">
+        <div class="hb-head">
+          <span class="hb-title">💰 單人花費統計（TWD）</span>
+          <span class="hb-total" id="hbTotal">總金額 11,426</span>
         </div>
-        <div class="hb-right">
-          9/11–18 每日加總
-          <strong>¥110,800</strong>
-          ≈ TWD 23,820 ▸
+        <div class="hb-grid" id="hbGrid">
+          <div class="hb-cat" data-cat="flight"><span class="cat-name">✈️ 機票</span><span class="cat-val">11,426</span></div>
+          <div class="hb-cat" data-cat="transit"><span class="cat-name">🚆 交通</span><span class="cat-val empty">—</span></div>
+          <div class="hb-cat" data-cat="food"><span class="cat-name">🍜 美食</span><span class="cat-val empty">—</span></div>
+          <div class="hb-cat" data-cat="stay"><span class="cat-name">🏨 住宿</span><span class="cat-val empty">—</span></div>
+          <div class="hb-cat" data-cat="insurance"><span class="cat-name">🛡️ 保險</span><span class="cat-val empty">—</span></div>
         </div>
       </div>
     </header>
@@ -1133,7 +1147,7 @@
       </div>
       <div class="card">
         <div class="card-body">
-          <div class="temp-row"><span>✈️ 來回機票（含 20kg 託運）</span><span class="temp-val">TWD 11,300–11,700</span></div>
+          <div class="temp-row"><span>✈️ 來回機票（含 20kg 託運）</span><span class="temp-val">TWD 11,426（已訂）</span></div>
           <div class="temp-row"><span>🏔️ 表銀座山屋 3 晚（一泊二食+雜支）</span><span class="temp-val">TWD 11,600–12,500</span></div>
           <div class="temp-row"><span>🏨 平地住宿 8 晚（2 人一室分攤）</span><span class="temp-val">TWD 11,200–15,500</span></div>
           <div class="temp-row"><span>🚆 當地交通（飛驒號+信濃號+巴士）</span><span class="temp-val">TWD 6,700–7,200</span></div>
@@ -1181,14 +1195,42 @@
       });
     });
 
-    // Clicking top hero budget card jumps to Budget & Gear tab
-    const heroBudgetBtn = document.getElementById('heroBudgetBtn');
-    if (heroBudgetBtn) {
-      heroBudgetBtn.addEventListener('click', () => {
-        const prepBtn = document.querySelector('.nav-btn[data-target="tab-prep"]');
-        if (prepBtn) prepBtn.click();
+    // Top 5-category cost tracker (click any category to edit locally)
+    const defaultCosts = { flight: 11426, transit: 0, food: 0, stay: 0, insurance: 0 };
+    const catLabels = { flight: '機票', transit: '交通', food: '美食', stay: '住宿', insurance: '保險' };
+    const costState = Object.assign({}, defaultCosts, loadState('omoteginza_costs_v1'));
+
+    function renderHeroCosts() {
+      let total = 0;
+      document.querySelectorAll('#hbGrid .hb-cat').forEach(el => {
+        const key = el.dataset.cat;
+        const val = Number(costState[key]) || 0;
+        total += val;
+        const valEl = el.querySelector('.cat-val');
+        if (val > 0) {
+          valEl.textContent = val.toLocaleString('en-US');
+          valEl.classList.remove('empty');
+        } else {
+          valEl.textContent = '—';
+          valEl.classList.add('empty');
+        }
       });
+      document.getElementById('hbTotal').textContent = `總金額 ${total.toLocaleString('en-US')}`;
     }
+
+    document.querySelectorAll('#hbGrid .hb-cat').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.cat;
+        const current = Number(costState[key]) || 0;
+        const input = prompt(`輸入「${catLabels[key]}」金額（TWD，輸入 0 清空）：`, current > 0 ? current : '');
+        if (input === null) return;
+        const parsed = Math.max(0, Math.round(Number(input.replace(/,/g, '')) || 0));
+        costState[key] = parsed;
+        saveState('omoteginza_costs_v1', costState);
+        renderHeroCosts();
+      });
+    });
+    renderHeroCosts();
 
     // Day filtering
     const dayPills = document.querySelectorAll('.day-pill');

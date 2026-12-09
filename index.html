@@ -127,6 +127,56 @@
       margin-top: 2px;
     }
 
+    .hero-budget {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .hero-budget .hb-left .hb-label {
+      font-size: 11px;
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    .hero-budget .hb-left .hb-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .hero-budget .hb-left .hb-sub {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    .hero-budget .hb-right {
+      text-align: right;
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      color: #D8F3DC;
+      line-height: 1.35;
+    }
+
+    .hero-budget .hb-right strong {
+      display: block;
+      font-size: 12.5px;
+      color: #fff;
+    }
+
     /* Alert Banner */
     .alert-banner {
       margin: 14px 16px 6px;
@@ -666,6 +716,19 @@
           <a class="flight-map-link" href="https://www.google.com/maps/search/?api=1&query=中部国際空港+第2ターミナル" target="_blank" rel="noopener">📍 中部機場 T2 地圖</a>
         </div>
       </div>
+
+      <div class="hero-budget" id="heroBudgetBtn" title="點此查看完整預算明細">
+        <div class="hb-left">
+          <div class="hb-label">💰 12 天單人預估總金額（不含購物）</div>
+          <div class="hb-val">TWD 50,400 ～ 61,600</div>
+          <div class="hb-sub">含機票、山屋3晚、平地8晚、交通餐飲與保險</div>
+        </div>
+        <div class="hb-right">
+          9/11–18 每日加總
+          <strong>¥110,800</strong>
+          ≈ TWD 23,820 ▸
+        </div>
+      </div>
     </header>
 
     <div class="alert-banner">
@@ -1117,6 +1180,15 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
+
+    // Clicking top hero budget card jumps to Budget & Gear tab
+    const heroBudgetBtn = document.getElementById('heroBudgetBtn');
+    if (heroBudgetBtn) {
+      heroBudgetBtn.addEventListener('click', () => {
+        const prepBtn = document.querySelector('.nav-btn[data-target="tab-prep"]');
+        if (prepBtn) prepBtn.click();
+      });
+    }
 
     // Day filtering
     const dayPills = document.querySelectorAll('.day-pill');

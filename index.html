@@ -732,14 +732,14 @@
 
       <div class="hero-budget" id="heroBudgetBox">
         <div class="hb-head">
-          <span class="hb-title">💰 單人花費統計（TWD）</span>
-          <span class="hb-total" id="hbTotal">總金額 11,426</span>
+          <span class="hb-title">💰 9/11–18 單人花費統計（TWD）</span>
+          <span class="hb-total" id="hbTotal">總金額 35,226</span>
         </div>
         <div class="hb-grid" id="hbGrid">
           <div class="hb-cat" data-cat="flight"><span class="cat-name">✈️ 機票</span><span class="cat-val">11,426</span></div>
-          <div class="hb-cat" data-cat="transit"><span class="cat-name">🚆 交通</span><span class="cat-val empty">—</span></div>
-          <div class="hb-cat" data-cat="food"><span class="cat-name">🍜 美食</span><span class="cat-val empty">—</span></div>
-          <div class="hb-cat" data-cat="stay"><span class="cat-name">🏨 住宿</span><span class="cat-val empty">—</span></div>
+          <div class="hb-cat" data-cat="transit"><span class="cat-name">🚆 交通</span><span class="cat-val">4,880</span></div>
+          <div class="hb-cat" data-cat="food"><span class="cat-name">🍜 美食</span><span class="cat-val">8,600</span></div>
+          <div class="hb-cat" data-cat="stay"><span class="cat-name">🏨 住宿</span><span class="cat-val">10,320</span></div>
           <div class="hb-cat" data-cat="insurance"><span class="cat-name">🛡️ 保險</span><span class="cat-val empty">—</span></div>
         </div>
       </div>
@@ -1195,10 +1195,10 @@
       });
     });
 
-    // Top 5-category cost tracker (click any category to edit locally)
-    const defaultCosts = { flight: 11426, transit: 0, food: 0, stay: 0, insurance: 0 };
-    const catLabels = { flight: '機票', transit: '交通', food: '美食', stay: '住宿', insurance: '保險' };
-    const costState = Object.assign({}, defaultCosts, loadState('omoteginza_costs_v1'));
+    // Top 5-category cost tracker (seeded from 9/11-9/18 itinerary amounts, 1 JPY = 0.215 TWD)
+    const defaultCosts = { flight: 11426, transit: 4880, food: 8600, stay: 10320, insurance: 0 };
+    const catLabels = { flight: '機票', transit: '交通（9/11–18 約¥22,700）', food: '美食（9/11–18 約¥40,000）', stay: '住宿（目前僅計山屋3晚 ¥48,000）', insurance: '保險' };
+    const costState = Object.assign({}, defaultCosts, loadState('omoteginza_costs_v2'));
 
     function renderHeroCosts() {
       let total = 0;
@@ -1226,7 +1226,7 @@
         if (input === null) return;
         const parsed = Math.max(0, Math.round(Number(input.replace(/,/g, '')) || 0));
         costState[key] = parsed;
-        saveState('omoteginza_costs_v1', costState);
+        saveState('omoteginza_costs_v2', costState);
         renderHeroCosts();
       });
     });

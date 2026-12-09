@@ -157,32 +157,35 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Horizontal Day Filter Pills */
+    /* Multi-row Day Quick-Select Grid (3x3 = 9 buttons, full view on mobile) */
     .day-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 0 12px;
-      scrollbar-width: none;
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px 0 14px;
     }
 
-    .day-pills::-webkit-scrollbar { display: none; }
-
     .day-pill {
-      flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
       transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .day-pill .d-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.78;
+      margin-top: 1px;
     }
 
     .day-pill.active {
@@ -192,8 +195,19 @@
       box-shadow: 0 2px 8px rgba(22, 58, 43, 0.25);
     }
 
+    .day-pill.active .d-sub {
+      opacity: 0.92;
+      color: #D8F3DC;
+    }
+
     .day-pill.hike {
       border-color: #A7F3D0;
+      background: #F4FBF7;
+    }
+
+    .day-pill.hike.active {
+      background: var(--primary);
+      border-color: var(--primary);
     }
 
     /* Day Cards */
@@ -594,15 +608,15 @@
     <!-- TAB 1: ITINERARY -->
     <main id="tab-itinerary" class="section active">
       <div class="day-pills" id="dayPills">
-        <button class="day-pill active" data-day="all">全部 8 天</button>
-        <button class="day-pill" data-day="d1">9/11 名古屋</button>
-        <button class="day-pill" data-day="d2">9/12 高山</button>
-        <button class="day-pill" data-day="d3">9/13 合掌村</button>
-        <button class="day-pill" data-day="d4">9/14 松本</button>
-        <button class="day-pill hike" data-day="d5">9/15 燕山莊</button>
-        <button class="day-pill hike" data-day="d6">9/16 西岳</button>
-        <button class="day-pill hike" data-day="d7">9/17 槍岳</button>
-        <button class="day-pill hike" data-day="d8">9/18 上高地</button>
+        <button class="day-pill active" data-day="all">📅 全部 8 天<span class="d-sub">9/11 – 9/18</span></button>
+        <button class="day-pill" data-day="d1">Day 1｜9/11<span class="d-sub">名古屋</span></button>
+        <button class="day-pill" data-day="d2">Day 2｜9/12<span class="d-sub">飛驒高山</span></button>
+        <button class="day-pill" data-day="d3">Day 3｜9/13<span class="d-sub">白川合掌村</span></button>
+        <button class="day-pill" data-day="d4">Day 4｜9/14<span class="d-sub">松本集合</span></button>
+        <button class="day-pill hike" data-day="d5">⛰️ D5｜9/15<span class="d-sub">燕山莊</span></button>
+        <button class="day-pill hike" data-day="d6">⛰️ D6｜9/16<span class="d-sub">ヒュッテ西岳</span></button>
+        <button class="day-pill hike" data-day="d7">⛰️ D7｜9/17<span class="d-sub">槍岳山莊</span></button>
+        <button class="day-pill hike" data-day="d8">⛰️ D8｜9/18<span class="d-sub">上高地→松本</span></button>
       </div>
 
       <!-- Day 1 -->

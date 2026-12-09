@@ -259,16 +259,44 @@
       margin-top: 3px;
     }
 
-    .stay-chip {
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
       flex-shrink: 0;
+    }
+
+    .stay-chip {
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 10px;
+      padding: 4px 8px;
+      border-radius: 8px;
       text-align: right;
-      max-width: 125px;
+      max-width: 132px;
+      line-height: 1.3;
+    }
+
+    .day-total-chip {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #9A3412;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: right;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .day-total-chip small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #C2410C;
     }
 
     .card-body {
@@ -366,6 +394,18 @@
       display: inline-block;
       background: #FEF3C7;
       color: #92400E;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .meal-tag {
+      display: inline-block;
+      background: #FCE7F3;
+      color: #9D174D;
       font-size: 11px;
       font-weight: 700;
       padding: 1px 6px;
@@ -639,15 +679,18 @@
             <h2 class="card-title">紅眼休整・名古屋美食採買</h2>
             <div class="card-route">桃園 02:10 → 中部機場 06:05 → 名古屋車站</div>
           </div>
-          <div class="stay-chip">🏨 名古屋站周邊</div>
+          <div class="header-right">
+            <div class="stay-chip">🏨 名古屋站周邊</div>
+            <div class="day-total-chip">💰 約 ¥9,000<small>交通+餐 ≈ TWD 1,950</small></div>
+          </div>
         </div>
         <div class="card-body">
           <ul class="timeline">
             <li><span class="t-time">06:50</span> 由 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=中部国際空港駅" target="_blank" rel="noopener">名鐵中部國際機場站</a> 搭車進 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=名鉄名古屋駅" target="_blank" rel="noopener">名鐵名古屋站</a><span class="fare-tag">¥980 / μ-SKY ¥1,430</span>，先至飯店寄放行李。</li>
-            <li><span class="t-time">08:30</span> 名古屋招牌喫茶店早餐（紅豆吐司＋咖啡提神）。</li>
-            <li><span class="t-time">10:30</span> 輕鬆走逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=熱田神宮" target="_blank" rel="noopener">熱田神宮</a><span class="fare-tag">名鐵/地鐵 約¥240</span>（平地樹蔭不傷腿）＋ 午餐 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=あつた蓬莱軒+神宮店" target="_blank" rel="noopener">蓬萊軒鰻魚飯三吃</a>。</li>
+            <li><span class="t-time">08:30</span> 名古屋招牌喫茶店早餐（紅豆吐司＋咖啡提神）<span class="meal-tag">餐 約¥700</span>。</li>
+            <li><span class="t-time">10:30</span> 輕鬆走逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=熱田神宮" target="_blank" rel="noopener">熱田神宮</a><span class="fare-tag">名鐵/地鐵 約¥240</span>（平地樹蔭不傷腿）＋ 午餐 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=あつた蓬莱軒+神宮店" target="_blank" rel="noopener">蓬萊軒鰻魚飯三吃</a><span class="meal-tag">餐 約¥4,600</span>。</li>
             <li><span class="t-time">14:00</span> 榮商圈 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=Alpen+NAGOYA" target="_blank" rel="noopener">Alpen NAGOYA</a><span class="fare-tag">地鐵 ¥210</span> 補齊登山裝備（如需開火順買高山瓦斯）。</li>
-            <li><span class="t-time">18:00</span> 飯店 Check-in 補眠＋吃手羽先／味噌豬排，早點休息。</li>
+            <li><span class="t-time">18:00</span> 飯店 Check-in 補眠＋吃手羽先／味噌豬排<span class="meal-tag">餐 約¥2,200</span>，早點休息。</li>
           </ul>
           <div class="map-links">
             <a class="map-btn transit" href="https://www.google.com/maps/search/?api=1&query=中部国際空港駅" target="_blank" rel="noopener">🚆 名鐵機場站</a>
@@ -667,14 +710,17 @@
             <h2 class="card-title">JR 飛驒號溪谷・飛驒高山老街</h2>
             <div class="card-route">名古屋 → JR 特急飛驒號（約 2h20m）→ 高山</div>
           </div>
-          <div class="stay-chip">🏨 高山站周邊<br>（連住 2 晚）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏨 高山站周邊（連住 2 晚）</div>
+            <div class="day-total-chip">💰 約 ¥14,500<small>交通+餐 ≈ TWD 3,100</small></div>
+          </div>
         </div>
         <div class="card-body">
           <ul class="timeline">
-            <li><span class="t-time">09:00</span> 悠閒享用早餐、退房前往 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=JR名古屋駅" target="_blank" rel="noopener">JR 名古屋站</a>。</li>
+            <li><span class="t-time">09:00</span> 悠閒享用早餐<span class="meal-tag">餐 約¥800</span>、退房前往 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=JR名古屋駅" target="_blank" rel="noopener">JR 名古屋站</a>。</li>
             <li><span class="t-time">10:48</span> 搭 <strong>JR 特急飛驒號（ひだ）</strong><span class="fare-tag">指定席 約¥6,140</span>（建議劃右側座位賞飛驒川溪谷）。</li>
-            <li><span class="t-time">13:15</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山駅" target="_blank" rel="noopener">JR 高山站</a> 寄放行李，逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=古い町並+三町伝統的建造物群保存地区" target="_blank" rel="noopener">三町古街</a>、<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山陣屋" target="_blank" rel="noopener">高山陣屋</a>、吃飛驒牛握壽司＆清酒試飲。</li>
-            <li><span class="t-time">18:30</span> 晚餐大推 <strong>飛驒牛燒肉／壽喜燒</strong>（<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=味蔵天国" target="_blank" rel="noopener">味藏天國</a>、<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=丸明+飛騨高山店" target="_blank" rel="noopener">丸明</a>，2 人輕鬆入座）。</li>
+            <li><span class="t-time">13:15</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山駅" target="_blank" rel="noopener">JR 高山站</a> 寄放行李，逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=古い町並+三町伝統的建造物群保存地区" target="_blank" rel="noopener">三町古街</a>、<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山陣屋" target="_blank" rel="noopener">高山陣屋</a>、吃飛驒牛握壽司＆清酒試飲<span class="meal-tag">小吃 約¥2,000</span>。</li>
+            <li><span class="t-time">18:30</span> 晚餐大推 <strong>飛驒牛燒肉／壽喜燒</strong>（<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=味蔵天国" target="_blank" rel="noopener">味藏天國</a>、<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=丸明+飛騨高山店" target="_blank" rel="noopener">丸明</a>，2 人輕鬆入座）<span class="meal-tag">餐 約¥5,500</span>。</li>
           </ul>
           <div class="map-links">
             <a class="map-btn transit" href="https://www.google.com/maps/search/?api=1&query=JR名古屋駅" target="_blank" rel="noopener">🚆 JR 名古屋站</a>
@@ -695,14 +741,17 @@
             <h2 class="card-title">白川鄉合掌村・展望台散策</h2>
             <div class="card-route">高山 ↔ 白川鄉（預約制濃飛巴士，單程 50m）</div>
           </div>
-          <div class="stay-chip">🏨 高山站周邊<br>（第 2 晚）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏨 高山站周邊（第 2 晚）</div>
+            <div class="day-total-chip">💰 約 ¥11,300<small>交通+餐 ≈ TWD 2,430</small></div>
+          </div>
         </div>
         <div class="card-body">
           <ul class="timeline">
-            <li><span class="t-time">08:00</span> 順逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=宮川朝市" target="_blank" rel="noopener">宮川朝市</a>（飛驒蘋果、布丁、咖啡）。</li>
+            <li><span class="t-time">08:00</span> 順逛 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=宮川朝市" target="_blank" rel="noopener">宮川朝市</a>（飛驒蘋果、布丁、咖啡）<span class="meal-tag">早餐 約¥1,000</span>。</li>
             <li><span class="t-time">08:50</span> 於 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター" target="_blank" rel="noopener">高山濃飛巴士中心</a> 搭 <strong>預約制巴士</strong> 至 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=白川郷バスターミナル" target="_blank" rel="noopener">白川鄉巴士總站</a><span class="fare-tag">來回 ¥5,200</span>。</li>
-            <li><span class="t-time">10:00</span> 搭接駁車<span class="fare-tag">單程 ¥300</span> 上 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=城山天守閣展望台" target="_blank" rel="noopener">城山天守閣展望台</a> 拍全景、參觀 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=和田家+白川郷" target="_blank" rel="noopener">和田家</a>、吃飛驒牛可樂餅。</li>
-            <li><span class="t-time">15:00</span> 由白川鄉巴士總站搭預約制巴士返高山，晚餐吃高山拉麵或居酒屋。</li>
+            <li><span class="t-time">10:00</span> 搭接駁車<span class="fare-tag">來回 ¥600</span> 上 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=城山天守閣展望台" target="_blank" rel="noopener">城山天守閣展望台</a> 拍全景、參觀 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=和田家+白川郷" target="_blank" rel="noopener">和田家</a>、吃飛驒牛可樂餅與午餐<span class="meal-tag">餐 約¥2,000</span>。</li>
+            <li><span class="t-time">15:00</span> 由白川鄉巴士總站搭預約制巴士返高山，晚餐吃高山拉麵或居酒屋<span class="meal-tag">餐 約¥2,500</span>。</li>
           </ul>
           <div class="map-links">
             <a class="map-btn transit" href="https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター" target="_blank" rel="noopener">🚌 高山濃飛巴士中心</a>
@@ -722,15 +771,18 @@
             <h2 class="card-title">進駐松本・登山前最後整備</h2>
             <div class="card-route">高山 11:50 → 預約制巴士（2h25m）→ 松本 14:15</div>
           </div>
-          <div class="stay-chip">🏨 松本車站周邊<br>（寄放 4 天行李）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏨 松本車站周邊（寄行李）</div>
+            <div class="day-total-chip">💰 約 ¥8,600<small>交通+餐+糧 ≈ TWD 1,850</small></div>
+          </div>
         </div>
         <div class="card-body">
           <ul class="timeline">
-            <li><span class="t-time">11:50</span> <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター" target="_blank" rel="noopener">高山濃飛巴士中心</a> 發車<span class="fare-tag">單程 ¥3,500</span>（全車指定席預約制），經安房隧道抵松本。</li>
+            <li><span class="t-time">11:50</span> 早餐<span class="meal-tag">約¥800</span> 後由 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター" target="_blank" rel="noopener">高山濃飛巴士中心</a> 發車<span class="fare-tag">單程 ¥3,500</span>（全車指定席預約制），經安房隧道抵松本。</li>
             <li><span class="t-time">14:15</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=松本バスターミナル" target="_blank" rel="noopener">松本巴士總站</a>，飯店 Check-in、<strong>與其餘 4 位隊友會合（6 人全員集合！）</strong>，分裝 4 天登山包與寄放用大行李。</li>
-            <li><span class="t-time">15:30</span> 車站旁 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=アルピコプラザ+松本" target="_blank" rel="noopener">Alpico Plaza B1 超市</a> / <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=MIDORI松本" target="_blank" rel="noopener">MIDORI 松本</a> 買 4 天行動糧與隔日早餐。</li>
+            <li><span class="t-time">15:30</span> 車站旁 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=アルピコプラザ+松本" target="_blank" rel="noopener">Alpico Plaza B1 超市</a> / <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=MIDORI松本" target="_blank" rel="noopener">MIDORI 松本</a> 買 4 天行動糧與隔日早餐<span class="meal-tag">補給 約¥2,500</span>。</li>
             <li><span class="t-time">17:00</span> 確認明早交通時刻與 <strong>tenkura 登山天氣</strong>。</li>
-            <li><span class="t-time">18:30</span> 6 人行前清淡晚餐（信州蕎麥麵，避開生食油膩），確認裝備後 <strong>21:30 前就寢</strong>！</li>
+            <li><span class="t-time">18:30</span> 6 人行前清淡晚餐（信州蕎麥麵，避開生食油膩）<span class="meal-tag">餐 約¥1,800</span>，確認裝備後 <strong>21:30 前就寢</strong>！</li>
           </ul>
           <div class="tip-box">💡 訂松本飯店時先確認 <strong>9/18 下山回住同一家</strong> 可免費寄放大家的大行李箱 4 天。</div>
           <div class="map-links">
@@ -751,7 +803,10 @@
             <h2 class="card-title">合戰尾根急登・燕山莊＆燕岳</h2>
             <div class="card-route">松本 → 中房溫泉 (1,462m) → 燕山莊 (2,712m)</div>
           </div>
-          <div class="stay-chip">🏔️ 燕山莊<br>（一泊二食）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏔️ 燕山莊（一泊二食）</div>
+            <div class="day-total-chip">💰 約 ¥20,800<small>含山屋+車+餐 ≈ TWD 4,470</small></div>
+          </div>
         </div>
         <div class="card-body">
           <div class="metrics-row">
@@ -762,8 +817,8 @@
           <ul class="timeline">
             <li><span class="t-time">清晨</span> 大行李寄放櫃檯 → 由 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=松本駅" target="_blank" rel="noopener">JR 松本站</a> 搭至 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=穂高駅" target="_blank" rel="noopener">JR 穗高站</a><span class="fare-tag">¥330</span> 轉接駁車<span class="fare-tag">¥2,000</span>（或 <strong>6 人大型計程車</strong><span class="fare-tag">約¥3,000–3,700/人</span>）上山。</li>
             <li><span class="t-time">08:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=中房温泉+燕岳登山口" target="_blank" rel="noopener">中房溫泉登山口</a>，整裝、繳交登山計畫書後起登。</li>
-            <li><span class="t-time">11:30</span> 抵達 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=合戦小屋" target="_blank" rel="noopener">合戰小屋</a>，必吃烏龍麵／補水休息。</li>
-            <li><span class="t-time">14:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕山荘" target="_blank" rel="noopener">燕山莊</a> Check-in，輕裝 30 分鐘攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕岳" target="_blank" rel="noopener">燕岳</a> 賞海豚岩與槍岳全景。</li>
+            <li><span class="t-time">11:30</span> 抵達 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=合戦小屋" target="_blank" rel="noopener">合戰小屋</a>，必吃烏龍麵／補水休息<span class="meal-tag">午茶 約¥1,500</span>。</li>
+            <li><span class="t-time">14:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕山荘" target="_blank" rel="noopener">燕山莊</a><span class="meal-tag">一泊二食 ¥16,000 + 水/飲 約¥1,000</span> Check-in，輕裝 30 分鐘攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕岳" target="_blank" rel="noopener">燕岳</a> 賞海豚岩與槍岳全景。</li>
           </ul>
           <div class="tip-box">🔥 北阿爾卑斯三大急登之一，前段切忌衝太快，每小時定時補水與電解質。</div>
           <div class="map-links">
@@ -785,7 +840,10 @@
             <h2 class="card-title">表銀座精華稜線・大天井岳</h2>
             <div class="card-route">燕山莊 → 大天井岳 (2,922m) → ヒュッテ西岳 (2,670m)</div>
           </div>
-          <div class="stay-chip">🏔️ ヒュッテ西岳<br>（一泊二食）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏔️ ヒュッテ西岳（一泊二食）</div>
+            <div class="day-total-chip">💰 約 ¥18,000<small>含山屋+水飲 ≈ TWD 3,870</small></div>
+          </div>
         </div>
         <div class="card-body">
           <div class="metrics-row">
@@ -794,10 +852,10 @@
             <span class="metric">🏔️ 大天井 2,922m</span>
           </div>
           <ul class="timeline">
-            <li><span class="t-time">06:30</span> <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕山荘" target="_blank" rel="noopener">燕山莊</a> 出發，沿大下りの頭、喜作新道漫步雲端稜線。</li>
+            <li><span class="t-time">06:30</span> <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=燕山荘" target="_blank" rel="noopener">燕山莊</a> 早餐後出發，沿大下りの頭、喜作新道漫步雲端稜線。</li>
             <li><span class="t-time">中段</span> 小心通過 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=切通岩+大天井岳" target="_blank" rel="noopener">切通岩</a>（鐵梯與鎖鏈地形）。</li>
-            <li><span class="t-time">中午</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天荘" target="_blank" rel="noopener">大天莊</a> 岔路，輕裝 15 分鐘攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天井岳" target="_blank" rel="noopener">大天井岳</a>。</li>
-            <li><span class="t-time">14:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=ヒュッテ西岳" target="_blank" rel="noopener">ヒュッテ西岳</a>（備選：<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天井ヒュッテ" target="_blank" rel="noopener">大天井ヒュッテ</a>），傍晚正對槍岳賞夕陽！</li>
+            <li><span class="t-time">中午</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天荘" target="_blank" rel="noopener">大天莊</a> 岔路休息午餐<span class="meal-tag">熱食/飲 約¥1,000</span>，輕裝 15 分鐘攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天井岳" target="_blank" rel="noopener">大天井岳</a>。</li>
+            <li><span class="t-time">14:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=ヒュッテ西岳" target="_blank" rel="noopener">ヒュッテ西岳</a><span class="meal-tag">一泊二食 約¥16,000 + 水/飲 約¥1,000</span>（備選：<a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=大天井ヒュッテ" target="_blank" rel="noopener">大天井ヒュッテ</a>），傍晚正對槍岳賞夕陽！</li>
           </ul>
           <div class="tip-box">🌬️ 全程幾乎無遮蔽，務必做好防風與高海拔防曬。</div>
           <div class="map-links">
@@ -818,7 +876,10 @@
             <h2 class="card-title">東鎌尾根鎖鏈・攻頂槍岳！</h2>
             <div class="card-route">西岳 → 水俣乘越 → 東鎌尾根 → 槍岳山莊 (3,080m)</div>
           </div>
-          <div class="stay-chip">🏔️ 槍岳山莊<br>（一泊二食）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏔️ 槍岳山莊（一泊二食）</div>
+            <div class="day-total-chip">💰 約 ¥18,500<small>含山屋+雜支 ≈ TWD 3,980</small></div>
+          </div>
         </div>
         <div class="card-body">
           <div class="metrics-row">
@@ -828,8 +889,8 @@
           </div>
           <ul class="timeline">
             <li><span class="t-time">06:00</span> 陡下至 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=水俣乗越" target="_blank" rel="noopener">水俣乘越（2,469m）</a>，開始攀升經典 <strong>東鎌尾根</strong>。</li>
-            <li><span class="t-time">中段</span> 連續木梯、鐵梯與鎖鏈瘦稜，經 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=ヒュッテ大槍" target="_blank" rel="noopener">ヒュッテ大槍</a> 小休補給。</li>
-            <li><span class="t-time">13:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=槍ヶ岳山荘" target="_blank" rel="noopener">槍岳山莊</a> 卸重裝，視天候與人潮輕裝攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=槍ヶ岳" target="_blank" rel="noopener">槍岳（3,180m）</a>（往返約 1h）。</li>
+            <li><span class="t-time">中段</span> 連續木梯、鐵梯與鎖鏈瘦稜，經 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=ヒュッテ大槍" target="_blank" rel="noopener">ヒュッテ大槍</a> 小休補給<span class="meal-tag">熱飲 約¥1,000</span>。</li>
+            <li><span class="t-time">13:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=槍ヶ岳山荘" target="_blank" rel="noopener">槍岳山莊</a><span class="meal-tag">一泊二食 ¥16,000 + 水/租盔 約¥1,500</span> 卸重裝，視天候與人潮輕裝攻頂 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=槍ヶ岳" target="_blank" rel="noopener">槍岳（3,180m）</a>（往返約 1h）。</li>
           </ul>
           <div class="tip-box">⛑️ 務必戴 <strong>止滑耐磨手套</strong> 抓鐵鍊；攻頂槍岳最後兩段垂直鐵梯強烈建議戴 <strong>安全頭盔</strong>（山莊現場可租）。</div>
           <div class="map-links">
@@ -849,7 +910,10 @@
             <h2 class="card-title">槍澤下切上高地・慶功回松本</h2>
             <div class="card-route">槍岳山莊 → 槍澤 → 橫尾 → 德澤 → 上高地 → 松本</div>
           </div>
-          <div class="stay-chip">🏨 松本車站周邊<br>（回原飯店拿行李）</div>
+          <div class="header-right">
+            <div class="stay-chip">🏨 松本車站周邊（回原飯店）</div>
+            <div class="day-total-chip">💰 約 ¥10,100<small>交通+餐 ≈ TWD 2,170</small></div>
+          </div>
         </div>
         <div class="card-body">
           <div class="metrics-row">
@@ -859,9 +923,9 @@
           </div>
           <ul class="timeline">
             <li><span class="t-time">05:30</span> 準時出發！下切至 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=槍沢ロッヂ" target="_blank" rel="noopener">槍澤山莊</a>（約 2.5–3h）後轉為平緩林道。</li>
-            <li><span class="t-time">10:30</span> <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=横尾山荘" target="_blank" rel="noopener">橫尾山莊</a> 休息吃午餐 → <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=徳澤園" target="_blank" rel="noopener">德澤園</a> 必吃霜淇淋 → 經 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=明神橋+上高地" target="_blank" rel="noopener">明神橋</a> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=河童橋+上高地" target="_blank" rel="noopener">河童橋</a>。</li>
+            <li><span class="t-time">10:30</span> <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=横尾山荘" target="_blank" rel="noopener">橫尾山莊</a> 吃午餐<span class="meal-tag">餐 約¥1,500</span> → <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=徳澤園" target="_blank" rel="noopener">德澤園</a> 必吃霜淇淋<span class="meal-tag">約¥600</span> → 經 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=明神橋+上高地" target="_blank" rel="noopener">明神橋</a> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=河童橋+上高地" target="_blank" rel="noopener">河童橋</a>。</li>
             <li><span class="t-time">15:00</span> 抵 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=上高地バスターミナル" target="_blank" rel="noopener">上高地巴士總站</a>，搭 <strong>預約制 16:00／16:30 班次</strong> 返回 <a class="inline-map" href="https://www.google.com/maps/search/?api=1&query=松本バスターミナル" target="_blank" rel="noopener">松本巴士總站</a><span class="fare-tag">約¥3,200–3,700</span>。</li>
-            <li><span class="t-time">18:00</span> 回原飯店領回大行李、痛快洗熱水澡 → <strong>6 人慶功宴！</strong></li>
+            <li><span class="t-time">18:00</span> 回原飯店領回大行李、痛快洗熱水澡 → <strong>6 人慶功宴！</strong><span class="meal-tag">餐 約¥4,500</span></li>
           </ul>
           <div class="tip-box">🦵 21 公里長下坡非常傷膝蓋，護膝與登山杖必備；9/18 為三連休首日，回程巴士務必提前預約！</div>
           <div class="map-links">
